@@ -18,7 +18,7 @@ export async function load({ url, parent }) {
 	})
 
 	if (oeuvre === undefined) {
-		throw error(404, 'Oeuvre not found')
+		error(404, 'Oeuvre not found')
 	}
 
 	return {
