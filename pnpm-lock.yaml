@@ -22,7 +22,7 @@ importers:
         version: 0.26.5
       prettier-plugin-tailwindcss:
         specifier: 0.7.2
-        version: 0.7.2(prettier-plugin-svelte@3.4.0(prettier@3.9.9)(svelte@4.2.20))(prettier@3.9.9)
+        version: 0.7.2(prettier-plugin-svelte@3.4.0(prettier@3.10.3)(svelte@4.2.20))(prettier@3.10.3)
       stripe:
         specifier: 15.12.0
         version: 15.12.0
@@ -64,11 +64,11 @@ importers:
         specifier: 8.5.35
         version: 8.5.35
       prettier:
-        specifier: 3.9.9
-        version: 3.9.9
+        specifier: 3.10.3
+        version: 3.10.3
       prettier-plugin-svelte:
         specifier: 3.4.0
-        version: 3.4.0(prettier@3.9.9)(svelte@4.2.20)
+        version: 3.4.0(prettier@3.10.3)(svelte@4.2.20)
       sass:
         specifier: 1.95.1
         version: 1.95.1
@@ -1701,8 +1701,8 @@ packages:
       prettier-plugin-svelte:
         optional: true
 
-  prettier@3.9.9:
-    resolution: {integrity: sha512-Z/CJHIkdujO/OtN7nXUii0Rf3VT5SRuhjBA82Xvu2XhBUgX3nhP67T0LHceBdQLex7OOFGTox+Q5Yg8Jk2Qivg==}
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
     engines: {node: '>=14'}
     hasBin: true
 
@@ -3516,18 +3516,18 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-svelte@3.4.0(prettier@3.9.9)(svelte@4.2.20):
+  prettier-plugin-svelte@3.4.0(prettier@3.10.3)(svelte@4.2.20):
     dependencies:
-      prettier: 3.9.9
+      prettier: 3.10.3
       svelte: 4.2.20
 
-  prettier-plugin-tailwindcss@0.7.2(prettier-plugin-svelte@3.4.0(prettier@3.9.9)(svelte@4.2.20))(prettier@3.9.9):
+  prettier-plugin-tailwindcss@0.7.2(prettier-plugin-svelte@3.4.0(prettier@3.10.3)(svelte@4.2.20))(prettier@3.10.3):
     dependencies:
-      prettier: 3.9.9
+      prettier: 3.10.3
     optionalDependencies:
-      prettier-plugin-svelte: 3.4.0(prettier@3.9.9)(svelte@4.2.20)
+      prettier-plugin-svelte: 3.4.0(prettier@3.10.3)(svelte@4.2.20)
 
-  prettier@3.9.9: {}
+  prettier@3.10.3: {}
 
   punycode@2.3.1: {}
 
