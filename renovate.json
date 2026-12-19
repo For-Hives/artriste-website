@@ -1,6 +1,14 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:base"],
+	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+	"minimumReleaseAge": "3 days",
+	"internalChecksFilter": "strict",
+	"platformAutomerge": false,
+	"vulnerabilityAlerts": {
+		"enabled": true,
+		"minimumReleaseAge": null
+	},
+	"osvVulnerabilityAlerts": true,
 	"packageRules": [
 		{
 			"matchUpdateTypes": ["minor", "patch"],
@@ -8,6 +16,10 @@
 			"automerge": true,
 			"automergeType": "pr",
 			"automergeStrategy": "squash"
+		},
+		{
+			"matchUpdateTypes": ["major"],
+			"automerge": false
 		}
 	]
 }
