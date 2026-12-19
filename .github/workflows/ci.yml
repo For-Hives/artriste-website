@@ -32,14 +32,21 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: lts/*
+          # Same Node major as the production build.
+          node-version: 22
           package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm check
+
       - name: Unit tests
-        run: pnpm vitest run --passWithNoTests
+        run: pnpm vitest run
 
       # The build only needs these variables to exist: placeholders, no repository secret.
       - name: Build
@@ -47,3 +54,8 @@ jobs:
         env:
           PUBLIC_STRIPE_KEY: ci-placeholder-public-key
           SECRET_STRIPE_KEY: ci-placeholder-secret-key
+
+      # Starts the built server like production does and requests the main pages.
+      # PocketBase is replaced by a local stand-in: nothing leaves the runner.
+      - name: Smoke test
+        run: pnpm test:smoke
