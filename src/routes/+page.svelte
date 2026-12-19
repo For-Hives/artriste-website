@@ -77,9 +77,14 @@
 	}
 
 	//     auto change image every 5s
-	setInterval(() => {
-		handleNextImage()
-	}, 5000)
+	// in onMount: at the top level this timer was also started on the server,
+	// once per page render, and never stopped
+	onMount(() => {
+		const timer = setInterval(() => {
+			handleNextImage()
+		}, 5000)
+		return () => clearInterval(timer)
+	})
 
 	// change the title, author and date on the load of the page
 	onMount(() => {
