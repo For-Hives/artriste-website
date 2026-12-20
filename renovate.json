@@ -6,6 +6,7 @@
 	"platformAutomerge": false,
 	"vulnerabilityAlerts": {
 		"enabled": true,
+		"labels": ["security"],
 		"minimumReleaseAge": null
 	},
 	"osvVulnerabilityAlerts": true,
@@ -18,8 +19,18 @@
 			"automergeStrategy": "squash"
 		},
 		{
+			"description": "0.x packages: only a patch merges by itself, a 0.x minor can break and waits for a person",
+			"matchUpdateTypes": ["patch"],
+			"matchCurrentVersion": "/^0/",
+			"automerge": true,
+			"automergeType": "pr",
+			"automergeStrategy": "squash"
+		},
+		{
+			"description": "A major is opened, so that CI says whether it breaks, and is never merged by Renovate. Keep this rule last: the last rule that matches wins",
 			"matchUpdateTypes": ["major"],
-			"automerge": false
+			"automerge": false,
+			"addLabels": ["major"]
 		}
 	]
 }

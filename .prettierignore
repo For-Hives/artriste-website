@@ -11,3 +11,13 @@ node_modules
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# Existing files that were never formatted with Prettier. Formatting them changes
+# markup served to visitors: do it one file at a time, comparing the rendered page,
+# then remove the file from this list.
+/src/app.html
+/src/app.scss
+/src/lib/Container.svelte
+/src/routes/checkout/+page.svelte
+/src/routes/checkout/success/+page.svelte
+/src/routes/qui-sommes-nous/+page.svelte

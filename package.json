@@ -10,8 +10,9 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test:unit": "vitest",
-		"lint": "prettier --plugin-search-dir . --check . && eslint .",
-		"prettier": "prettier --plugin-search-dir . --write .",
+		"test:smoke": "node scripts/smoke/smoke.mjs",
+		"lint": "prettier --check . && eslint .",
+		"prettier": "prettier --write .",
 		"precommit": "lint-staged",
 		"prepare": "husky install"
 	},
@@ -22,6 +23,7 @@
 		]
 	},
 	"devDependencies": {
+		"@eslint/js": "9.39.5",
 		"@sveltejs/adapter-node": "^5.5.8",
 		"@sveltejs/kit": "2.70.4",
 		"@sveltejs/vite-plugin-svelte": "^3.1.2",
@@ -31,6 +33,7 @@
 		"eslint": "9.39.5",
 		"eslint-config-prettier": "9.1.2",
 		"eslint-plugin-svelte": "^2.36.0",
+		"globals": "14.0.0",
 		"husky": "9.1.7",
 		"lint-staged": "15.5.2",
 		"postcss": "8.5.35",
