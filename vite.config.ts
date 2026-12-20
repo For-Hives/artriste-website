@@ -1,6 +1,6 @@
 import { sveltekit } from '@sveltejs/kit/vite'
 import { VERSION as SVELTE_VERSION } from 'svelte/compiler'
-import type { Plugin } from 'vite'
+import { defaultClientConditions, type Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
 // SvelteKit 2 recognises Svelte 4 by reading the source text of `onMount`.
@@ -31,6 +31,14 @@ function svelte4LegacyCheck(): Plugin {
 
 export default defineConfig({
 	plugins: [svelte4LegacyCheck(), sveltekit()],
+	// @sveltejs/vite-plugin-svelte 3 sets `resolve.conditions: ['svelte']`. Since Vite 6 that
+	// list replaces Vite's default conditions instead of adding to them: without 'browser',
+	// the client build takes the server code of svelte and @sveltejs/kit (the build stops on
+	// hooks.server.js). Add the defaults back, as Vite 5 did.
+	// Remove when moving to Svelte 5 and vite-plugin-svelte 5 or later, which does it itself.
+	resolve: {
+		conditions: [...defaultClientConditions],
+	},
 	test: {
 		include: ['src/**/*.{test,spec}.{js,ts}'],
 	},
