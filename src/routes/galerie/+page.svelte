@@ -1,34 +1,26 @@
 <script>
 	import Header from '../Components/Header.svelte'
-	import { oeuvres } from '/src/utils/store.ts'
 	import { api_origin } from '/src/utils/const.ts'
 
-	let oeuvresValue = []
-	let images = ['/favicon.webp', '/favicon.webp']
-	let titles = ['Artriste']
-	let dates = ['2023']
-	let prices = [199]
-	let descriptions = [
-		"Le Co-fondateur, LightIn vous proposes une collection d'oeuvres d'art uniques et originales, disponibles à l'achat en quantité ultra-limitée. Chaque oeuvre est produite en une seule unité, ce qui signifie que vous en serez le seul et unique propriétaire. Découvrez notre sélection d'oeuvres d'art exclusives et exprimez votre personnalité à travers l'art",
-	]
-	let authors = ['LightIn']
+	/** @type {import('./$types').PageData} */
+	export let data
 
-	oeuvres.subscribe(value => {
-		oeuvresValue = value
-		images = oeuvresValue.map(
-			record =>
-				api_origin + record.collectionId + '/' + record.id + '/' + record.image
-		)
-		titles = oeuvresValue.map(record => record.name)
-		// format date to the year
-		dates = oeuvresValue.map(record => record.date.split('-')[0])
-		prices = oeuvresValue.map(
-			record =>
-				record.price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'
-		)
-		descriptions = oeuvresValue.map(record => record.description)
-		authors = oeuvresValue.map(record => record.author)
-	})
+	// Read from the page data, not from the shared store: on the server the store
+	// is common to every visitor (and each render left a subscriber behind).
+	$: oeuvresValue = data.oeuvres
+	$: images = oeuvresValue.map(
+		record =>
+			api_origin + record.collectionId + '/' + record.id + '/' + record.image
+	)
+	$: titles = oeuvresValue.map(record => record.name)
+	// format date to the year
+	$: dates = oeuvresValue.map(record => record.date.split('-')[0])
+	$: prices = oeuvresValue.map(
+		record =>
+			record.price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'
+	)
+	$: descriptions = oeuvresValue.map(record => record.description)
+	$: authors = oeuvresValue.map(record => record.author)
 </script>
 
 <Header />
