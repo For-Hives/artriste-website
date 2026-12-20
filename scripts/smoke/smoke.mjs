@@ -249,6 +249,21 @@ try {
 	await page('/detail/' + encodeURIComponent('Œuvre inconnue'), { status: 404 })
 	await page('/checkout?oeuvre=inconnue', { status: 404 })
 
+	// Payment route: an unknown artwork is refused before Stripe is called,
+	// whatever amount the browser sends (Stripe is never reached here).
+	for (const id of ['inconnue0000000', '../admin']) {
+		const response = await fetch(origin + '/checkout/intent', {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify({ amount: 1, currency: 'usd', id }),
+		})
+		const body = await response.text()
+		check(
+			response.status === 400,
+			`/checkout/intent with id ${id}: status ${response.status}, expected 400 (${body})`
+		)
+	}
+
 	// Several visitors at the same time: every one of them gets the artwork.
 	const path = '/detail/' + encodeURIComponent(OEUVRES[0].name)
 	const statuses = await Promise.all(
