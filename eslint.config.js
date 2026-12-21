@@ -37,11 +37,7 @@ export default [
 	{
 		// Unused variables that were already there when the lint was put back in CI.
 		// Remove a file from this list when it is cleaned up.
-		files: [
-			'src/routes/+page.svelte',
-			'src/routes/checkout/success/+page.svelte',
-			'src/routes/checkout/intent/+server.js',
-		],
+		files: ['src/routes/+page.svelte'],
 		rules: {
 			'@typescript-eslint/no-unused-vars': 'warn',
 		},

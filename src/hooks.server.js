@@ -5,7 +5,7 @@ const SECURITY_HEADERS = {
 	'Strict-Transport-Security': 'max-age=31536000',
 	'X-Content-Type-Options': 'nosniff',
 	'Referrer-Policy': 'strict-origin-when-cross-origin',
-	// The site is never meant to be displayed inside another site (clickjacking on the checkout).
+	// The site is never meant to be displayed inside another site (clickjacking).
 	'X-Frame-Options': 'DENY',
 	'Content-Security-Policy': "frame-ancestors 'none'",
 }

@@ -197,17 +197,6 @@
 							class="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transform
                         rounded-full outline-double outline-[10px] outline-offset-[15px] outline-[#D1AC8A]"
 						/>
-						<a
-							href="/galerie"
-							id="add_to_cart"
-							class="absolute -right-[20%] top-0 z-50 flex flex-col items-center justify-center"
-						>
-							<img
-								src="/resources/button-cart.svg"
-								alt="add to cart"
-								class="h-[125px] w-[125px] 2xl:h-[150px] 2xl:w-[150px]"
-							/>
-						</a>
 						<!-- the circle that used around the main image -->
 						<!-- the tips for this is on the duplication of the main image, with css mask with the same tips used in photohshop -->
 						<!-- ( all the black masked is displayed and all  the white is undisplayed from the screen -->
