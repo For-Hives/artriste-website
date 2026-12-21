@@ -5,7 +5,7 @@
 //
 // The artworks come from a local stand-in for PocketBase (three records below):
 // nothing is read from production. Not covered: the JavaScript that runs in the
-// browser, the Stripe payment, and the real PocketBase.
+// browser and the real PocketBase.
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
@@ -166,8 +166,8 @@ async function get(path) {
 	}
 }
 
-/** A page: expected status, HTML, expected texts, and a stylesheet that is really served. */
-async function page(path, { status = 200, contains = [] } = {}) {
+/** A page: expected status, HTML, expected and forbidden texts, and a stylesheet that is really served. */
+async function page(path, { status = 200, contains = [], excludes = [] } = {}) {
 	const response = await get(path)
 	const html = decode(response.body)
 
@@ -181,6 +181,9 @@ async function page(path, { status = 200, contains = [] } = {}) {
 	)
 	for (const text of contains) {
 		check(html.includes(text), `${path}: "${text}" not found in the page`)
+	}
+	for (const text of excludes) {
+		check(!html.includes(text), `${path}: "${text}" should not be in the page`)
 	}
 	for (const header of SECURITY_HEADERS) {
 		check(response.headers.has(header), `${path}: header ${header} is missing`)
@@ -211,8 +214,12 @@ try {
 	)
 	check(pocketbaseRequests === 0, '/api/health: PocketBase was called')
 
+	// The site is kept as an archive: nothing can be bought any more.
+	const NO_PURCHASE = ['Acheter', '/checkout', 'button-cart', 'add_to_cart']
+
 	await page('/', {
 		contains: ["Collection exclusive d'œuvres d'art uniques.", 'Artriste'],
+		excludes: NO_PURCHASE,
 	})
 
 	const galerie = await page('/galerie', {
@@ -231,38 +238,36 @@ try {
 			contains: [
 				oeuvre.name,
 				`${oeuvre.price} €`,
-				'value="Acheter"',
 				`Description de ${oeuvre.name}`,
 			],
+			excludes: NO_PURCHASE,
 		})
 	}
 
 	await page('/qui-sommes-nous', {
 		contains: ["Communauté d'artistes et d'artisans"],
 	})
-	await page('/checkout?oeuvre=' + OEUVRES[0].id, {
-		contains: [OEUVRES[0].name, `${OEUVRES[0].price} €`],
-	})
-	await page('/checkout/success', { contains: ['special-animation'] })
-
 	// An unknown artwork is a 404, not a server error.
 	await page('/detail/' + encodeURIComponent('Œuvre inconnue'), { status: 404 })
-	await page('/checkout?oeuvre=inconnue', { status: 404 })
 
-	// Payment route: an unknown artwork is refused before Stripe is called,
-	// whatever amount the browser sends (Stripe is never reached here).
-	for (const id of ['inconnue0000000', '../admin']) {
-		const response = await fetch(origin + '/checkout/intent', {
-			method: 'POST',
-			headers: { 'content-type': 'application/json' },
-			body: JSON.stringify({ amount: 1, currency: 'usd', id }),
-		})
-		const body = await response.text()
-		check(
-			response.status === 400,
-			`/checkout/intent with id ${id}: status ${response.status}, expected 400 (${body})`
-		)
+	// The purchase pages and the payment route are gone.
+	for (const path of [
+		'/checkout',
+		'/checkout?oeuvre=' + OEUVRES[0].id,
+		'/checkout/success',
+	]) {
+		await page(path, { status: 404 })
 	}
+	const intent = await fetch(origin + '/checkout/intent', {
+		method: 'POST',
+		headers: { 'content-type': 'application/json' },
+		body: JSON.stringify({ id: OEUVRES[0].id }),
+	})
+	const intentBody = await intent.text()
+	check(
+		intent.status === 404,
+		`POST /checkout/intent: status ${intent.status}, expected 404 (${intentBody})`
+	)
 
 	// Several visitors at the same time: every one of them gets the artwork.
 	const path = '/detail/' + encodeURIComponent(OEUVRES[0].name)

@@ -1,23 +1,11 @@
 <script>
 	import { api_origin, product_infos } from '/src/utils/const'
-	import { goto } from '$app/navigation'
 	import Header from '../../Components/Header.svelte'
 
 	/** @type {import('./$types').PageData} */
 	export let data
 
 	const oeuvre = data.oeuvre
-	let processing = false
-
-	async function submit() {
-		// avoid processing duplicates
-
-		if (processing) return
-		processing = true
-
-		// payment succeeded, redirect to "thank you" page
-		goto('/checkout?oeuvre=' + oeuvre.id)
-	}
 </script>
 
 <Header />
@@ -75,22 +63,6 @@
 		<div
 			class="relative col-span-12 mx-5 flex flex-col gap-20 sm:mx-0 sm:grid lg:grid-cols-12"
 		>
-			<!--		Buy now btn -->
-			<section
-				aria-labelledby="options-heading"
-				class="absolute bottom-0 right-0"
-			>
-				<form on:submit|preventDefault={submit}>
-					<div class="mt-5 flex items-center justify-between">
-						<input
-							type="submit"
-							value="Acheter"
-							class="hover: flex items-center justify-center rounded-md border-2 border-transparent bg-indigo-600 px-8 py-3 text-base font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-50"
-						/>
-					</div>
-				</form>
-			</section>
-
 			<!-- Product image -->
 			<div class="col-span-6 lg:mt-0 lg:self-center">
 				<div class="aspect-w-1 aspect-h-1 overflow-hidden rounded-lg">

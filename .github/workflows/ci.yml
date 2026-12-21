@@ -48,12 +48,9 @@ jobs:
       - name: Unit tests
         run: pnpm vitest run
 
-      # The build only needs these variables to exist: placeholders, no repository secret.
+      # No environment variable: the build must work without any.
       - name: Build
         run: pnpm build
-        env:
-          PUBLIC_STRIPE_KEY: ci-placeholder-public-key
-          SECRET_STRIPE_KEY: ci-placeholder-secret-key
 
       # Starts the built server like production does and requests the main pages.
       # PocketBase is replaced by a local stand-in: nothing leaves the runner.

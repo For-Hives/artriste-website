@@ -2,8 +2,8 @@
 	"extends": "./.svelte-kit/tsconfig.json",
 	"compilerOptions": {
 		"allowJs": true,
-		// Off for now: the JavaScript of the pages and of the Stripe components was
-		// never typed (93 errors). `pnpm check` covers the TypeScript files and the
+		// Off for now: the JavaScript of the pages was
+		// never typed. `pnpm check` covers the TypeScript files and the
 		// Svelte compiler diagnostics. Turn it back on once that code is typed.
 		"checkJs": false,
 		"esModuleInterop": true,

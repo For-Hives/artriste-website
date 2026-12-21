@@ -17,7 +17,4 @@ yarn.lock
 # then remove the file from this list.
 /src/app.html
 /src/app.scss
-/src/lib/Container.svelte
-/src/routes/checkout/+page.svelte
-/src/routes/checkout/success/+page.svelte
 /src/routes/qui-sommes-nous/+page.svelte
