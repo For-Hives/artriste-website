@@ -1,4 +1,4 @@
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 import PocketBase from 'pocketbase'
 import type { Oeuvre } from '../interfaces/oeuvre'
 import { oeuvres } from '../utils/store'
