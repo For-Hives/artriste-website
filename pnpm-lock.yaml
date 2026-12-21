@@ -23,13 +23,13 @@ importers:
         version: 9.39.5
       '@sveltejs/adapter-node':
         specifier: ^5.5.8
-        version: 5.5.8(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))
+        version: 5.5.8(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))
       '@sveltejs/kit':
         specifier: 2.70.4
-        version: 2.70.4(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
+        version: 2.70.4(@sveltejs/vite-plugin-svelte@7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
       '@sveltejs/vite-plugin-svelte':
-        specifier: ^3.1.2
-        version: 3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
+        specifier: ^7.0.0
+        version: 7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
       '@typescript-eslint/eslint-plugin':
         specifier: ^8.0.0
         version: 8.49.0(@typescript-eslint/parser@8.49.0(eslint@9.39.5(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3))(eslint@9.39.5(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
@@ -641,20 +641,12 @@ packages:
       typescript:
         optional: true
 
-  '@sveltejs/vite-plugin-svelte-inspector@2.1.0':
-    resolution: {integrity: sha512-9QX28IymvBlSCqsCll5t0kQVxipsfhFFL+L2t3nTWfXnddYwxBuAEtTtlaVQpRz9c37BhJjltSeY4AJSC03SSg==}
-    engines: {node: ^18.0.0 || >=20}
+  '@sveltejs/vite-plugin-svelte@7.3.3':
+    resolution: {integrity: sha512-DRlbdAR4JPByiz+9MIUCS101Mx5xLHRAdj85qc0QJurwjsaS+0wt+pyDPqi7iN957mo+LqVqgKeN/F9iv7vqeQ==}
+    engines: {node: ^20.19 || ^22.12 || >=24}
     peerDependencies:
-      '@sveltejs/vite-plugin-svelte': ^3.0.0
-      svelte: ^4.0.0 || ^5.0.0-next.0
-      vite: ^5.0.0
-
-  '@sveltejs/vite-plugin-svelte@3.1.2':
-    resolution: {integrity: sha512-Txsm1tJvtiYeLUVRNqxZGKR/mI+CzuIQuc2gn+YCs9rMTowpNZ2Nqt53JdL8KF9bLhAf2ruR/dr9eZCwdTriRA==}
-    engines: {node: ^18.0.0 || >=20}
-    peerDependencies:
-      svelte: ^4.0.0 || ^5.0.0-next.0
-      vite: ^5.0.0
+      svelte: ^5.46.4
+      vite: ^8.0.0-beta.7 || ^8.0.0
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1439,6 +1431,10 @@ packages:
     resolution: {integrity: sha512-XrsrhT5sybtKI6wakr2SPOlGZWWYbUXZ7a0jT8/QOeAPau+1X/bSegNe5YR75oJmEZQbKningirmGOEJCIk61Q==}
     engines: {node: '>=12.20.0'}
 
+  obug@3.0.0:
+    resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
+    engines: {node: '>=12.20.0'}
+
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
@@ -1817,12 +1813,6 @@ packages:
       svelte:
         optional: true
 
-  svelte-hmr@0.16.0:
-    resolution: {integrity: sha512-Gyc7cOS3VJzLlfj7wKS0ZnzDVdv3Pn2IuVeJPk9m2skfhcu5bq3wtIZyQGggr7/Iim5rH5cncyQft/kRLupcnA==}
-    engines: {node: ^12.20 || ^14.13.1 || >= 16}
-    peerDependencies:
-      svelte: ^3.19.0 || ^4.0.0
-
   svelte-preprocess@5.1.4:
     resolution: {integrity: sha512-IvnbQ6D6Ao3Gg6ftiM5tdbR6aAETwjhHV+UKGf5bHGYR69RQvF1ho0JKPcbUON4vy4R7zom13jPjgdOWCQ5hDA==}
     engines: {node: '>= 16.0.0'}
@@ -1972,10 +1962,10 @@ packages:
       yaml:
         optional: true
 
-  vitefu@0.2.5:
-    resolution: {integrity: sha512-SgHtMLoqaeeGnd2evZ849ZbACbnwQCIwRH57t18FxcXoZop0uQu0uzlIhJBlF/eWVzuce0sHeqPcDo+evVcg8Q==}
+  vitefu@1.1.4:
+    resolution: {integrity: sha512-qbEIDswfXH3x3IYRMScl/bf1AVW0dn7Z8qkr7g7nohkusfuC7tcFa7t5EoTOz60AunosLM9sDrDjHxsX+Up+CQ==}
     peerDependencies:
-      vite: ^3.0.0 || ^4.0.0 || ^5.0.0
+      vite: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
       vite:
         optional: true
@@ -2428,20 +2418,20 @@ snapshots:
     dependencies:
       acorn: 8.19.2
 
-  '@sveltejs/adapter-node@5.5.8(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))':
+  '@sveltejs/adapter-node@5.5.8(@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))':
     dependencies:
       '@rollup/plugin-commonjs': 29.1.2(rollup@4.71.1)
       '@rollup/plugin-json': 6.1.0(rollup@4.71.1)
       '@rollup/plugin-node-resolve': 16.1.0(rollup@4.71.1)
       '@rollup/plugin-replace': 6.1.0(rollup@4.71.1)
-      '@sveltejs/kit': 2.70.4(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
+      '@sveltejs/kit': 2.70.4(@sveltejs/vite-plugin-svelte@7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
       rollup: 4.71.1
 
-  '@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))':
+  '@sveltejs/kit@2.70.4(@sveltejs/vite-plugin-svelte@7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(svelte@4.2.20)(typescript@5.9.3)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))':
     dependencies:
       '@standard-schema/spec': 1.1.0
       '@sveltejs/acorn-typescript': 1.0.13(acorn@8.19.2)
-      '@sveltejs/vite-plugin-svelte': 3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
+      '@sveltejs/vite-plugin-svelte': 7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
       '@types/cookie': 0.6.0
       acorn: 8.19.2
       cookie: 0.6.0
@@ -2457,28 +2447,12 @@ snapshots:
     optionalDependencies:
       typescript: 5.9.3
 
-  '@sveltejs/vite-plugin-svelte-inspector@2.1.0(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))':
+  '@sveltejs/vite-plugin-svelte@7.3.3(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))':
     dependencies:
-      '@sveltejs/vite-plugin-svelte': 3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
-      debug: 4.4.3(supports-color@7.2.0)
+      obug: 3.0.0
       svelte: 4.2.20
       vite: 6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - supports-color
-
-  '@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))':
-    dependencies:
-      '@sveltejs/vite-plugin-svelte-inspector': 2.1.0(@sveltejs/vite-plugin-svelte@3.1.2(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)))(supports-color@7.2.0)(svelte@4.2.20)(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
-      debug: 4.4.3(supports-color@7.2.0)
-      deepmerge: 4.3.1
-      kleur: 4.1.5
-      magic-string: 0.30.21
-      svelte: 4.2.20
-      svelte-hmr: 0.16.0(svelte@4.2.20)
-      vite: 6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)
-      vitefu: 0.2.5(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
-    transitivePeerDependencies:
-      - supports-color
+      vitefu: 1.1.4(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1))
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3276,6 +3250,8 @@ snapshots:
 
   obug@2.2.1: {}
 
+  obug@3.0.0: {}
+
   once@1.4.0:
     dependencies:
       wrappy: 1.0.2
@@ -3606,10 +3582,6 @@ snapshots:
     optionalDependencies:
       svelte: 4.2.20
 
-  svelte-hmr@0.16.0(svelte@4.2.20):
-    dependencies:
-      svelte: 4.2.20
-
   svelte-preprocess@5.1.4(postcss-load-config@4.0.2(postcss@8.5.35))(postcss@8.5.35)(sass@1.95.1)(svelte@4.2.20)(typescript@5.9.3):
     dependencies:
       '@types/pug': 2.0.10
@@ -3733,7 +3705,7 @@ snapshots:
       sass: 1.95.1
       yaml: 2.9.1
 
-  vitefu@0.2.5(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)):
+  vitefu@1.1.4(vite@6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)):
     optionalDependencies:
       vite: 6.4.6(jiti@1.21.7)(sass@1.95.1)(yaml@2.9.1)
 
