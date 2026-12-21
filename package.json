@@ -50,9 +50,9 @@
 		"vitest": "4.1.12"
 	},
 	"type": "module",
-	"packageManager": "pnpm@10.34.5",
+	"packageManager": "pnpm@10.34.10",
 	"engines": {
-		"pnpm": "10.34.5"
+		"pnpm": "10.34.10"
 	},
 	"dependencies": {
 		"dotenv": "16.6.1",
