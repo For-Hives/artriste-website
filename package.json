@@ -51,6 +51,9 @@
 	},
 	"type": "module",
 	"packageManager": "pnpm@10.34.5",
+	"engines": {
+		"pnpm": "10.34.5"
+	},
 	"dependencies": {
 		"dotenv": "16.6.1",
 		"eventsource": "2.0.2",

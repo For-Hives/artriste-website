@@ -23,8 +23,8 @@ jobs:
         with:
           persist-credentials: false
 
-      # No version here: the action reads `packageManager` in package.json,
-      # the same field Railpack reads for the production build.
+      # No version here: the action reads `packageManager` in package.json.
+      # Production (Railpack) takes `engines.pnpm`, set to the same version.
       - name: Install pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
