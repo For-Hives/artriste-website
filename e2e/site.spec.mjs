@@ -4,7 +4,7 @@
 //   pnpm build && pnpm test:e2e
 //
 // Nothing leaves the machine: see the `page` fixture below. Not covered: the real
-// PocketBase, and purely visual defects.
+// PocketBase, and visual defects beyond a missing or broken stylesheet.
 import { test as base, expect } from '@playwright/test'
 import { OEUVRES, RECORDS } from '../scripts/smoke/pocketbase.mjs'
 
@@ -107,6 +107,23 @@ for (const { path, heading, images } of [
 			page.getByRole('heading', { name: heading }).first()
 		).toBeVisible()
 		await expectImages(page, images)
+	})
+}
+
+// Texts stay visible without a stylesheet, so the tests above can pass on an unstyled
+// page. A few computed styles, from both parts of src/app.scss: its own rules
+// (background, font) and the Tailwind utilities (layout).
+for (const { path, block, display } of [
+	{ path: '/', block: 'main', display: 'flex' },
+	{ path: '/galerie', block: 'main > div', display: 'grid' },
+	{ path: '/qui-sommes-nous', block: 'main', display: 'flex' },
+]) {
+	test(`styles of ${path}`, async ({ page }) => {
+		await open(page, path)
+		const body = page.locator('body')
+		await expect(body).toHaveCSS('background-image', /linear-gradient/)
+		await expect(body).toHaveCSS('font-family', /Bitter/)
+		await expect(page.locator(block)).toHaveCSS('display', display)
 	})
 }
 
