@@ -11,6 +11,7 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test:unit": "vitest",
 		"test:smoke": "node scripts/smoke/smoke.mjs",
+		"test:e2e": "playwright test",
 		"lint": "prettier --check . && eslint .",
 		"prettier": "prettier --write .",
 		"precommit": "lint-staged",
@@ -24,6 +25,7 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "9.39.5",
+		"@playwright/test": "1.66.1",
 		"@sveltejs/adapter-node": "^6.0.7",
 		"@sveltejs/kit": "3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
@@ -55,8 +57,6 @@
 		"pnpm": "10.34.10"
 	},
 	"dependencies": {
-		"dotenv": "16.6.1",
-		"eventsource": "2.0.2",
 		"pocketbase": "0.29.0"
 	}
 }

@@ -3,13 +3,14 @@
 //
 //   pnpm build && pnpm test:smoke
 //
-// The artworks come from a local stand-in for PocketBase (three records below):
-// nothing is read from production. Not covered: the JavaScript that runs in the
-// browser and the real PocketBase.
+// The artworks come from a local stand-in for PocketBase (three records, in pocketbase.mjs):
+// nothing is read from production. The JavaScript that runs in the browser is covered
+// by e2e/site.spec.mjs (`pnpm test:e2e`). Not covered: the real PocketBase.
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { OEUVRES, pocketbase, requestCount } from './pocketbase.mjs'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const SIMULTANEOUS_VISITORS = 8
@@ -20,32 +21,6 @@ const SECURITY_HEADERS = [
 	'x-frame-options',
 	'content-security-policy',
 ]
-
-const OEUVRES = [
-	{ id: 'smoke0000000001', name: 'Aquarium', price: 1089, date: '2024-03-01' },
-	{
-		id: 'smoke0000000002',
-		name: "L'Aube sur les montagnes",
-		price: 1400,
-		date: '2023-06-15',
-	},
-	{
-		id: 'smoke0000000003',
-		name: 'Forêt Enchantée',
-		price: 950,
-		date: '2022-11-30',
-	},
-].map(oeuvre => ({
-	...oeuvre,
-	collectionId: 'smokecollection',
-	collectionName: 'oeuvre',
-	description: `<p>Description de ${oeuvre.name}, écrite pour le test de fumée.</p>`,
-	author: 'Artiste de test',
-	date: `${oeuvre.date} 00:00:00.000Z`,
-	image: 'image.webp',
-	created: '2024-01-01 00:00:00.000Z',
-	updated: '2024-01-01 00:00:00.000Z',
-}))
 
 const failures = []
 let checks = 0
@@ -78,35 +53,6 @@ async function freePort() {
 	await new Promise(resolve => server.close(resolve))
 	return port
 }
-
-// --- Stand-in for PocketBase -------------------------------------------------
-
-let pocketbaseRequests = 0
-const pocketbase = createServer((request, response) => {
-	const url = new URL(request.url, 'http://localhost')
-	if (url.pathname !== '/api/collections/oeuvre/records') {
-		response.writeHead(404, { 'content-type': 'application/json' })
-		response.end(
-			JSON.stringify({ status: 404, message: 'Not found', data: {} })
-		)
-		return
-	}
-	pocketbaseRequests++
-	// A short delay, like the real API over the network: requests made by
-	// simultaneous visitors overlap, which is what used to break the pages.
-	setTimeout(() => {
-		response.writeHead(200, { 'content-type': 'application/json' })
-		response.end(
-			JSON.stringify({
-				page: 1,
-				perPage: 200,
-				totalItems: OEUVRES.length,
-				totalPages: 1,
-				items: OEUVRES,
-			})
-		)
-	}, 50)
-})
 
 // --- The app -----------------------------------------------------------------
 
@@ -212,7 +158,7 @@ try {
 		health.body === '{"status":"ok"}',
 		`/api/health: unexpected body ${health.body}`
 	)
-	check(pocketbaseRequests === 0, '/api/health: PocketBase was called')
+	check(requestCount() === 0, '/api/health: PocketBase was called')
 
 	// The site is kept as an archive: nothing can be bought any more.
 	const NO_PURCHASE = ['Acheter', '/checkout', 'button-cart', 'add_to_cart']
@@ -281,7 +227,7 @@ try {
 		`${SIMULTANEOUS_VISITORS} simultaneous visitors on ${path}: statuses ${statuses.join(', ')}`
 	)
 
-	check(pocketbaseRequests > 0, 'the app never asked the stand-in for artworks')
+	check(requestCount() > 0, 'the app never asked the stand-in for artworks')
 	check(
 		!/error|unexpected outgoing request/i.test(logs),
 		'the server logged an error:\n' + logs.trim()

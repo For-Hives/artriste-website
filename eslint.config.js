@@ -8,7 +8,15 @@ import globals from 'globals'
 /** @type {import('eslint').Linter.Config[]} */
 export default [
 	{
-		ignores: ['build/', '.svelte-kit/', 'node_modules/', 'static/', '**/*.cjs'],
+		ignores: [
+			'build/',
+			'.svelte-kit/',
+			'node_modules/',
+			'static/',
+			'test-results/',
+			'playwright-report/',
+			'**/*.cjs',
+		],
 	},
 	js.configs.recommended,
 	...tsPlugin.configs['flat/recommended'],
