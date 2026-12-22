@@ -55,3 +55,11 @@ jobs:
       # PocketBase is replaced by a local stand-in: nothing leaves the runner.
       - name: Smoke test
         run: pnpm test:smoke
+
+      # Same built server, opened in a real browser: hydration, images, carousel,
+      # navigation. Kept in this job because `build` is the check required on master.
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      - name: Browser test
+        run: pnpm test:e2e

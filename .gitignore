@@ -11,3 +11,5 @@ vite.config.ts.timestamp-*
 .idea
 package-lock.json
 yarn.lock
+test-results/
+playwright-report/
