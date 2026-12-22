@@ -33,7 +33,7 @@
 		"eslint": "9.39.5",
 		"eslint-config-prettier": "10.2.0",
 		"eslint-plugin-svelte": "^3.24.1",
-		"globals": "14.0.0",
+		"globals": "17.15.0",
 		"husky": "9.1.7",
 		"lint-staged": "17.7.0",
 		"postcss": "8.5.35",
