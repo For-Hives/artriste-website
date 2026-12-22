@@ -40,8 +40,10 @@
 						<div class="flex items-center text-3xl">
 							<a
 								href="/galerie"
-								class="font-large text-gray-500 hover:text-gray-300">Galerie</a
+								class="font-large text-gray-500 hover:text-gray-300"
 							>
+								Galerie
+							</a>
 							<svg
 								v-if="breadcrumbIdx !== product.breadcrumbs.length - 1"
 								viewBox="0 0 20 20"
