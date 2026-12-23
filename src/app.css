@@ -1,6 +1,33 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Without `layer(...)`: in a cascade layer, every Tailwind utility would lose to the
+   unlayered rules below (`* { color, font-weight, ... }`). */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/preflight.css';
+@import 'tailwindcss/utilities.css' source('.');
+
+/* Tailwind 4 only applies `hover:` on devices with a mouse. Keep it on phones too. */
+@custom-variant hover (&:hover);
+
+/* Values of Tailwind 3: breakpoints in px, radius of `rounded-full`, and the palette
+   before `oklch`. */
+@theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --radius-full: 9999px;
+
+  --color-slate-50: #f8fafc;
+  --color-slate-300: #cbd5e1;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-900: #111827;
+}
 
 /* ------------------------------ General ------------------------------------------*/
 * {

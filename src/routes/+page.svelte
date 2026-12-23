@@ -181,10 +181,11 @@
 			<!--                </button>-->
 			<!--            </div>-->
 			<!--    {/* main part of the art displayed  */}-->
+			<!-- `translate-0` keeps this block on its own layer below 1536 px, as `transform` did with Tailwind 3 -->
 			<div
 				id="main"
-				class="z-30 flex transform flex-col transition-all duration-500 lg:mt-[50px] 2xl:static 2xl:absolute
-            2xl:left-[60%] 2xl:top-1/2 2xl:mt-0 2xl:-translate-x-1/2 2xl:-translate-y-1/2"
+				class="z-30 flex translate-0 flex-col transition-all duration-500 lg:mt-[50px] 2xl:absolute
+            2xl:top-1/2 2xl:left-[60%] 2xl:mt-0 2xl:-translate-x-1/2 2xl:-translate-y-1/2"
 			>
 				<div class="flex flex-col items-center justify-center px-[20%] 2xl:p-0">
 					<div
@@ -194,15 +195,15 @@
 					>
 						<!--                        outline div around the image -->
 						<div
-							class="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transform
-                        rounded-full outline-double outline-[10px] outline-offset-[15px] outline-[#D1AC8A]"
+							class="absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transform
+                        rounded-full outline-[10px] outline-offset-[15px] outline-[#D1AC8A] outline-double"
 						/>
 						<!-- the circle that used around the main image -->
 						<!-- the tips for this is on the duplication of the main image, with css mask with the same tips used in photohshop -->
 						<!-- ( all the black masked is displayed and all  the white is undisplayed from the screen -->
 						<div
 							id="skew-circle"
-							class="z-5 skew-circle absolute bottom-0 left-1/2 h-[250px]
+							class="skew-circle absolute bottom-0 left-1/2 h-[250px]
                              w-[250px] rounded-full border-[3px] border-slate-300 transition-all duration-500 2xl:h-[350px] 2xl:w-[350px] {skewFlagAnimation
 								? ' skew-circle-fade'
 								: ''}"
@@ -210,7 +211,7 @@
 						<!--                        image on the front -->
 						<img
 							id="firstImage"
-							class="custom-z-index z-11 duration-250 absolute left-1/2 top-1/2
+							class="custom-z-index absolute top-1/2 left-1/2
                         h-[350px] w-[300px] -translate-x-1/2 -translate-y-1/2 transform rounded-full object-cover transition-all 2xl:h-[600px] 2xl:w-[350px] {flagAnimation
 								? ' -z-10 scale-50 opacity-0'
 								: ''}"
@@ -220,7 +221,7 @@
 						<!--                        image on the back -->
 						<img
 							id="firstImageCover"
-							class="duration-250 h-[350px] w-[300px] rounded-full object-cover transition-all 2xl:h-[600px] 2xl:w-[350px] {flagAnimation
+							class="h-[350px] w-[300px] rounded-full object-cover transition-all 2xl:h-[600px] 2xl:w-[350px] {flagAnimation
 								? ' scale-50 opacity-0'
 								: ''}"
 							alt={titles[valueToDisplay]}
@@ -229,19 +230,19 @@
 						<img
 							src="/resources/star.svg"
 							alt="stars"
-							class="absolute left-0 top-0 h-[70px] w-[70px] -translate-x-[135%] transform"
+							class="absolute top-0 left-0 h-[70px] w-[70px] -translate-x-[135%] transform"
 						/>
 					</div>
 				</div>
 				<!--    {/* second part ( mobile ) */}-->
 				<div
-					class="pointer-events-none -z-10 flex select-none flex-col pt-[50px] 2xl:hidden"
+					class="pointer-events-none -z-10 flex flex-col pt-[50px] select-none 2xl:hidden"
 				>
 					<h2 class="flex items-center">
 						<!--                        the title on mobile view undisplayed on desktop view, change by javascript when the page is loaded -->
 						<span
 							id="mobile-title"
-							class="font-square text-[50px] font-bold leading-tight text-[#D1AC8A] transition-all
+							class="font-square text-[50px] leading-tight font-bold text-[#D1AC8A] transition-all
                               duration-300 2xl:text-[140px] {flagAnimation
 								? '-z-10 opacity-0'
 								: ''}"
@@ -281,8 +282,8 @@
 			<!--            the next image displayed by this section, undisplayed on mobile view -->
 			<div
 				id="secondary-container"
-				class="absolute left-[65%] top-[65%] z-10 hidden -translate-x-1/2 -translate-y-1/2 transform
-                 opacity-25 transition-all duration-300 2xl:left-[75%] 2xl:top-1/3 2xl:flex 2xl:scale-75 {flagAnimation
+				class="absolute top-[65%] left-[65%] z-10 hidden -translate-x-1/2 -translate-y-1/2 transform
+                 opacity-25 transition-all duration-300 2xl:top-1/3 2xl:left-[75%] 2xl:flex 2xl:scale-75 {flagAnimation
 					? '-z-10 opacity-0'
 					: ''}"
 			>
@@ -294,8 +295,8 @@
 				>
 					<div class="relative">
 						<div
-							class="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transform
-                        rounded-full outline-double outline-[10px] outline-offset-[15px] outline-[#D1AC8A]"
+							class="absolute top-1/2 left-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 transform
+                        rounded-full outline-[10px] outline-offset-[15px] outline-[#D1AC8A] outline-double"
 						/>
 						<img
 							id="secondaryImage"

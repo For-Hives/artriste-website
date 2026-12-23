@@ -12,7 +12,7 @@
 
 <div class="relative flex min-h-[calc(100vh-100px)] w-screen items-center">
 	<div
-		class="rotate-30 absolute left-0 top-0 -z-10 h-screen w-screen -translate-x-1/2 -translate-y-1/3 select-none opacity-5"
+		class="absolute top-0 left-0 -z-10 h-screen w-screen -translate-x-1/2 -translate-y-1/3 opacity-5 select-none"
 	>
 		<svg
 			height="512"
@@ -135,7 +135,7 @@
 			<div class="flex flex-col gap-8">
 				<div class="relative">
 					<div
-						class="absolute left-0 top-0 h-[100px] w-[100px] -translate-y-[50px] transform text-white opacity-25 sm:-translate-x-[50px]"
+						class="absolute top-0 left-0 h-[100px] w-[100px] -translate-y-[50px] transform text-white opacity-25 sm:-translate-x-[50px]"
 					>
 						<svg
 							version="1.1"
@@ -172,12 +172,12 @@
 						</svg>
 					</div>
 					<p
-						class="text-left text-sm text-gray-50 first:first-letter:text-7xl [&>*]:italic [&>*]:text-gray-50"
+						class="text-left text-sm text-gray-50 first:first-letter:text-7xl [&>*]:text-gray-50 [&>*]:italic"
 					>
 						{@html oeuvre.description}
 					</p>
 					<div
-						class="absolute bottom-0 right-0 h-[100px] w-[100px] translate-y-[50px] -scale-x-100 transform text-white opacity-25 sm:translate-x-[50px]"
+						class="absolute right-0 bottom-0 h-[100px] w-[100px] translate-y-[50px] -scale-x-100 transform text-white opacity-25 sm:translate-x-[50px]"
 					>
 						<svg
 							version="1.1"

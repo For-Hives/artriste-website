@@ -6,18 +6,18 @@
 <img
 	src="/resources/draw.svg"
 	alt="draw in the background"
-	class="absolute right-0 top-0 -z-10 h-full max-h-screen transform overflow-hidden opacity-5 invert filter 2xl:scale-100"
+	class="absolute top-0 right-0 -z-10 h-full max-h-screen transform overflow-hidden opacity-5 invert filter 2xl:scale-100"
 />
 <!--    Artriste title absolute & hidden on desktop view ( centered on top of the page ) -->
 <a
 	href="/"
-	class="absolute left-0 top-0 z-10 flex w-full items-center justify-center p-[50px] 2xl:hidden"
+	class="absolute top-0 left-0 z-10 flex w-full items-center justify-center p-[50px] 2xl:hidden"
 >
 	<h2 class="text-center text-5xl font-bold text-slate-50">Artriste</h2>
 </a>
 <!--{/* Hamburger btn */}-->
 <div
-	class="burger absolute left-0 top-0 z-[70] block scale-50 transform 2xl:hidden"
+	class="burger absolute top-0 left-0 z-[70] block scale-50 transform 2xl:hidden"
 >
 	<button
 		id="burger-container"
@@ -77,10 +77,10 @@
 	id="navigation"
 	class="fixed z-50 flex h-screen w-full transform flex-col
      items-center gap-0 py-[100px] transition 2xl:pointer-events-auto 2xl:static 2xl:z-10 2xl:h-[100px] 2xl:translate-y-0
-     2xl:select-auto 2xl:flex-row 2xl:gap-[50px] 2xl:bg-transparent 2xl:px-[250px] 2xl:py-0 2xl:opacity-100
+     2xl:flex-row 2xl:gap-[50px] 2xl:bg-transparent 2xl:px-[250px] 2xl:py-0 2xl:opacity-100 2xl:select-auto
      {flagBurger
-		? ' bg-custom pointer-events-auto translate-y-0 select-auto opacity-100'
-		: ' pointer-events-none -translate-y-[100vh] select-none opacity-0'}"
+		? ' bg-custom pointer-events-auto translate-y-0 opacity-100 select-auto'
+		: ' pointer-events-none -translate-y-[100vh] opacity-0 select-none'}"
 >
 	<div
 		class="flex h-full w-full flex-col items-center justify-evenly 2xl:w-1/3 2xl:flex-row 2xl:justify-between"
