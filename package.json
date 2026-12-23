@@ -42,7 +42,6 @@
 		"prettier": "3.10.3",
 		"prettier-plugin-svelte": "4.2.0",
 		"prettier-plugin-tailwindcss": "0.8.1",
-		"sass": "1.109.0",
 		"svelte": "5.62.0",
 		"svelte-check": "4.8.1",
 		"tailwindcss": "3.4.19",
