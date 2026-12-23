@@ -35,8 +35,11 @@ jobs:
           node-version: 26
           package-manager-cache: false
 
+      # Same install as production, without `--ignore-scripts`: pnpm stops when a new
+      # dependency has an install script that `allowBuilds` does not list. With the
+      # flag, CI would pass and the production build would fail.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
         run: pnpm lint
