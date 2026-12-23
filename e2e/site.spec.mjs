@@ -125,8 +125,16 @@ for (const { path, block, display, styles, desktop, mobile } of [
 		block: 'main',
 		display: 'flex',
 		styles: { h1: { color: GOLD, 'font-family': /Square Peg/ } },
-		desktop: { h1: { 'font-size': '46px' }, main: { 'padding-left': '0px' } },
-		mobile: { h1: { 'font-size': '36px' }, main: { 'padding-left': '20px' } },
+		desktop: {
+			h1: { 'font-size': '46px' },
+			main: { 'padding-left': '0px' },
+			'#main': { position: 'absolute' },
+		},
+		mobile: {
+			h1: { 'font-size': '36px' },
+			main: { 'padding-left': '20px' },
+			'#main': { position: 'static' },
+		},
 	},
 	{
 		path: '/galerie',
