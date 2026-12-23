@@ -111,19 +111,61 @@ for (const { path, heading, images } of [
 }
 
 // Texts stay visible without a stylesheet, so the tests above can pass on an unstyled
-// page. A few computed styles, from both parts of src/app.scss: its own rules
-// (background, font) and the Tailwind utilities (layout).
-for (const { path, block, display } of [
-	{ path: '/', block: 'main', display: 'flex' },
-	{ path: '/galerie', block: 'main > div', display: 'grid' },
-	{ path: '/qui-sommes-nous', block: 'main', display: 'flex' },
+// page. A few computed styles, from both parts of the global stylesheet: its own rules
+// (background, fonts) and the Tailwind utilities (layout, colours, sizes, spacing).
+// `desktop` and `mobile` hold the values that change at the `2xl` breakpoint.
+const GOLD = 'rgb(209, 172, 138)'
+const SLATE_50 = 'rgb(248, 250, 252)'
+const GRAY_100 = 'rgb(243, 244, 246)'
+const GRAY_400 = 'rgb(156, 163, 175)'
+
+for (const { path, block, display, styles, desktop, mobile } of [
+	{
+		path: '/',
+		block: 'main',
+		display: 'flex',
+		styles: { h1: { color: GOLD, 'font-family': /Square Peg/ } },
+		desktop: { h1: { 'font-size': '46px' }, main: { 'padding-left': '0px' } },
+		mobile: { h1: { 'font-size': '36px' }, main: { 'padding-left': '20px' } },
+	},
+	{
+		path: '/galerie',
+		block: 'main > div',
+		display: 'grid',
+		styles: {
+			h3: { color: GRAY_100, 'font-size': '48px', 'margin-top': '16px' },
+			'h3 + p': { color: GRAY_400, 'margin-bottom': '16px' },
+		},
+		desktop: { main: { 'padding-left': '250px' } },
+		mobile: { main: { 'padding-left': '50px' } },
+	},
+	{
+		path: '/qui-sommes-nous',
+		block: 'main',
+		display: 'flex',
+		styles: {
+			h1: { color: SLATE_50, 'font-size': '48px', 'margin-bottom': '16px' },
+		},
+		desktop: { main: { 'padding-top': '100px' } },
+		mobile: { main: { 'padding-top': '200px' } },
+	},
 ]) {
-	test(`styles of ${path}`, async ({ page }) => {
+	test(`styles of ${path}`, async ({ page, viewport }) => {
 		await open(page, path)
 		const body = page.locator('body')
 		await expect(body).toHaveCSS('background-image', /linear-gradient/)
 		await expect(body).toHaveCSS('font-family', /Bitter/)
 		await expect(page.locator(block)).toHaveCSS('display', display)
+
+		for (const expected of [styles, viewport.width < 1536 ? mobile : desktop]) {
+			for (const [selector, properties] of Object.entries(expected)) {
+				for (const [property, value] of Object.entries(properties)) {
+					await expect
+						.soft(page.locator(selector).first(), `${selector} ${property}`)
+						.toHaveCSS(property, value)
+				}
+			}
+		}
 	})
 }
 
