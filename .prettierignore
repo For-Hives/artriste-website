@@ -18,5 +18,5 @@ yarn.lock
 # markup served to visitors: do it one file at a time, comparing the rendered page,
 # then remove the file from this list.
 /src/app.html
-/src/app.scss
+/src/app.css
 /src/routes/qui-sommes-nous/+page.svelte
