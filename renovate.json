@@ -1,7 +1,7 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
-	"minimumReleaseAge": "3 days",
+	"minimumReleaseAge": "1 day",
 	"minimumReleaseAgePackageManagerSync": true,
 	"internalChecksFilter": "strict",
 	"platformAutomerge": false,
@@ -13,9 +13,14 @@
 	"osvVulnerabilityAlerts": true,
 	"lockFileMaintenance": {
 		"enabled": true,
+		"minimumReleaseAge": "1 day",
+		"minimumReleaseAgeBehaviour": "timestamp-optional",
 		"automerge": true,
 		"automergeType": "pr",
 		"automergeStrategy": "squash"
+	},
+	"toolSettings": {
+		"minimumReleaseAgeExcludeSecurityUpdates": true
 	},
 	"packageRules": [
 		{
@@ -32,6 +37,13 @@
 			"automerge": true,
 			"automergeType": "pr",
 			"automergeStrategy": "squash"
+		},
+		{
+			"description": "Vulnerability without a known fixed version: the PR opens at once and a person reviews it.",
+			"matchJsonata": [
+				"isVulnerabilityAlert = true and $substring(allowedVersions, 0, 2) = \"> \""
+			],
+			"automerge": false
 		},
 		{
 			"description": "A major is opened, so that CI says whether it breaks, and is never merged by Renovate. Keep this rule last: the last rule that matches wins",
