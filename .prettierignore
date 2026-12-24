@@ -14,6 +14,9 @@ pnpm-lock.yaml
 package-lock.json
 yarn.lock
 
+# Renovate adds its security fixes to this file, with its own quotes: "@scope/name@1.2.3"
+pnpm-workspace.yaml
+
 # Existing files that were never formatted with Prettier. Formatting them changes
 # markup served to visitors: do it one file at a time, comparing the rendered page,
 # then remove the file from this list.
