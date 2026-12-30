@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       pocketbase:
-        specifier: 0.29.0
-        version: 0.29.0
+        specifier: 0.30.0
+        version: 0.30.0
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -1178,8 +1178,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  pocketbase@0.29.0:
-    resolution: {integrity: sha512-GIEcwI9zTeK++TMV97nIjMbcLvzTzvbQQF32af5WikWQpELHQosI5Rb6+y1ikVL2ezl0X+Itd9ds1USpYvGYug==}
+  pocketbase@0.30.0:
+    resolution: {integrity: sha512-jmNY/uR2OnadUGJlI5ToTa6IB/vWuWV3PJTPl8xFcMI73zk79q1xmvYvOVrQqKjUNcwRm+gOxgL/HSixtm2uZw==}
 
   postcss-load-config@3.1.4:
     resolution: {integrity: sha512-6DiM4E7v4coTE4uzA8U//WhtPwyhiim3eyjEMFCnUpzbrkK9wJHgKDT2mR+HbtSrd/NubVaYTOpSpjUl8NQeRg==}
@@ -2308,7 +2308,7 @@ snapshots:
     dependencies:
       playwright-core: 1.66.1
 
-  pocketbase@0.29.0: {}
+  pocketbase@0.30.0: {}
 
   postcss-load-config@3.1.4(postcss@8.5.35):
     dependencies:
