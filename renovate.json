@@ -1,6 +1,7 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+	"timezone": "Europe/Paris",
 	"minimumReleaseAge": "1 day",
 	"minimumReleaseAgePackageManagerSync": true,
 	"internalChecksFilter": "strict",
@@ -12,7 +13,11 @@
 	},
 	"osvVulnerabilityAlerts": true,
 	"lockFileMaintenance": {
+		"description": "All Monday and outside the pull request limits: Renovate runs every 4 hours and creates this refresh last, so with the default slot (before 4 am) or 2 pull requests already opened in the hour it missed its week.",
 		"enabled": true,
+		"schedule": ["* * * * 1"],
+		"prHourlyLimit": 0,
+		"prConcurrentLimit": 0,
 		"minimumReleaseAge": "1 day",
 		"minimumReleaseAgeBehaviour": "timestamp-optional",
 		"automerge": true,
