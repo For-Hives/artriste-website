@@ -56,6 +56,6 @@
 		"pnpm": "12.31.0"
 	},
 	"dependencies": {
-		"pocketbase": "0.29.0"
+		"pocketbase": "0.30.0"
 	}
 }
